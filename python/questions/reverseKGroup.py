@@ -12,8 +12,7 @@ class Solution:
         en = dummy
         for _ in range(k):
             fn = fn.next
-        nr = True if fn else False
-        while nr:
+        while fn:
             nf = fn.next
             ne = en.next
             cur = None
@@ -25,7 +24,6 @@ class Solution:
                 fn = fn.next if fn else None
                 cur = nxt
                 nxt = nxtn
-            nr = True if fn else False
             en = ne
             ne.next = nf
         return dummy.next

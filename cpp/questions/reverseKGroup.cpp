@@ -15,8 +15,7 @@ public:
         for (int i=0; i<k; ++i) {
             fn = fn->next;
         }
-        bool nr = fn ? true : false;
-        while (nr) {
+        while (fn) {
             ListNode* ne = en->next;
             ListNode* nf = fn->next;
             ListNode* cur = nullptr;
@@ -29,7 +28,6 @@ public:
                 nxt = nnxt;
                 fn = fn ? fn->next : nullptr;
             }
-            nr = fn ? true : false;
             en = ne;
             en->next = nf;
         }
