@@ -13,8 +13,8 @@ struct ListNode {
 
 class Solution {
 private:
-    ListNode* mergeList(ListNode* l1, ListNode* l2) {
-        ListNode dummy(0);
+    ListNode* mergeTwo(ListNode* l1, ListNode* l2) {
+        ListNode dummy{};
         ListNode* cur = &dummy;
         while (l1 && l2) {
             if (l1->val > l2->val) {
@@ -31,17 +31,16 @@ private:
     }
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        int cl = lists.size();
-        while (cl > 1) {
-            int p = 0;
-            for (; 2*p<cl-1; ++p) {
-                lists[p] = mergeList(lists[2*p], lists[2*p+1]);
-            }
-            if (cl % 2) {
-                lists[p++] = lists[2*p];
-            }
-            cl = p;
+        if (!lists.size()) {
+            return nullptr;
         }
-        return cl ? lists[0] : nullptr;
+        int step = 1;
+        while (step < lists.size()) {
+            for (int i=0; i<lists.size()-step; i+=step*2) {
+                lists[i] = mergeTwo(lists[i], lists[i+step]);
+            }
+            step <<= 1;
+        }
+        return lists[0];
     }
 };
