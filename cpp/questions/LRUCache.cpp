@@ -1,69 +1,69 @@
-// #include <bits/stdc++.h>
-#include <unordered_map>
+#include <bits/stdc++.h>
 
 using namespace std;
 
 class LRUCache {
 private:
-    struct Node {
+    struct LRUNode {
         int key;
         int val;
-        Node* pre;
-        Node* nxt;
-
-        Node(int k, int v, Node* p, Node* n) : key(k), val(v), pre(p), nxt(n) {}
+        LRUNode* pre;
+        LRUNode* nxt;
     };
 
-    Node* head;
-    Node* tail;
-    std::unordered_map<int, Node*> hm;
     int cap;
+    LRUNode* head;
+    LRUNode* tail;
+    std::unordered_map<int, LRUNode*> nmp;
 
-    void freshNode(Node* n) {
-        n->nxt->pre = n->pre;
+    void fresh(LRUNode* n) {
         n->pre->nxt = n->nxt;
-        n->nxt = head->nxt;
-        n->pre = head;
-        n->nxt->pre = n;
-        head->nxt = n;
+        n->nxt->pre = n->pre;
+        n->pre = tail->pre;
+        tail->pre->nxt = n;
+        tail->pre = n;
+        n->nxt = tail;
     }
 
 public:
-    LRUCache(int capacity) {
-        cap = capacity;
-        head = new Node(0, 0, nullptr, nullptr);
-        tail = new Node(0, 0, head, nullptr);
+    LRUCache(int capacity): cap(capacity) {
+        head = new LRUNode{};
+        tail = new LRUNode{};
         head->nxt = tail;
+        tail->pre = head;
     }
     
     int get(int key) {
-        auto it = hm.find(key);
-        if (it != hm.end()) {
-            Node* cn = it->second;
-            freshNode(cn);
-            return cn->val;
-        } else {
-            return -1;
+        auto it = nmp.find(key);
+        if (it != nmp.end()) {
+            fresh(it->second);
+            return it->second->val;
         }
+        return -1;
     }
     
     void put(int key, int value) {
-        if (get(key) != -1) {
-            head->nxt->val = value;
-        } else if (cap) {
+        auto it = nmp.find(key);
+        if (it != nmp.end()) {
+            it->second->val = value;
+            fresh(it->second);
+            return;
+        }
+        if (cap) {
+            LRUNode* cn = new LRUNode{key, value, nullptr, nullptr};
+            nmp[key] = cn;
+            cn->pre = tail->pre;
+            tail->pre->nxt = cn;
+            tail->pre = cn;
+            cn->nxt = tail;
             --cap;
-            Node* nn = new Node(key, value, head, head->nxt);
-            head->nxt->pre = nn;
-            head->nxt = nn;
-            hm[key] = nn;
         } else {
-            Node* on = tail->pre;
-            int ok = on->key;
-            hm.erase(ok);
-            hm[key] = on;
-            freshNode(on);
-            on->key = key;
-            on->val = value;
+            LRUNode* fn = head->nxt; 
+            nmp.erase(fn->key);
+            fn->key = key;
+            fn->val = value;
+            fresh(fn);
+            nmp[key] = fn;
         }
     }
 };
