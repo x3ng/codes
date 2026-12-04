@@ -1,6 +1,4 @@
 #include <bits/stdc++.h>
-#include <vector>
-#include <functional>
 
 using namespace std;
 
@@ -17,25 +15,16 @@ class Solution {
 public:
     vector<int> inorderTraversal(TreeNode* root) {
         std::vector<int> ans;
-        // auto iT = [&](this auto&& iT, TreeNode* node) -> void {
-        //     if (node == nullptr) {
-        //         return;
-        //     }
-        //     iT(node->left);
-        //     ans.push_back(node->val);
-        //     iT(node->right);
-        //     return;
-        // };
-        std::function<void(TreeNode*)> iT = [&](TreeNode* n) -> void {
+        std::function<void(TreeNode*)> it;
+        it = [&it, &ans](TreeNode* n) -> void {
             if (n == nullptr) {
                 return;
             }
-            iT(n->left);
+            it(n->left);
             ans.push_back(n->val);
-            iT(n->right);
-            return;
+            it(n->right);
         };
-        iT(root);
+        it(root);
         return ans;
     }
 };
