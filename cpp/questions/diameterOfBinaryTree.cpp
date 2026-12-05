@@ -13,14 +13,15 @@ class Solution {
 public:
     int diameterOfBinaryTree(TreeNode* root) {
         int ans = 0;
-        std::function<int(TreeNode*)> dfs = [&ans, &dfs](TreeNode* n) -> int {
+        std::function<int(TreeNode*)> dfs;
+        dfs = [&dfs, &ans](TreeNode* n) -> int {
             if (n == nullptr) {
                 return 0;
             }
             int ld = dfs(n->left);
             int rd = dfs(n->right);
             ans = std::max(ans, ld+rd);
-            return std::max(ld, rd)+1;
+            return std::max(ld, rd) + 1;
         };
         dfs(root);
         return ans;
