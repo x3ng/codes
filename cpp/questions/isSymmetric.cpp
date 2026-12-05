@@ -1,4 +1,4 @@
-#include <functional>
+#include <bits/stdc++.h>
 
 struct TreeNode {
     int val;
@@ -10,17 +10,15 @@ struct TreeNode {
 };
 
 class Solution {
+private:
+    bool isMirror(TreeNode* n1, TreeNode* n2) {
+        if (n1==nullptr || n2==nullptr) {
+            return n1 == n2;
+        }
+        return n1->val==n2->val ? isMirror(n1->left, n2->right)&&isMirror(n1->right, n2->left) : false;
+    }
 public:
     bool isSymmetric(TreeNode* root) {
-        std::function<bool(TreeNode*, TreeNode*)> cLR = [&](TreeNode* l, TreeNode* r) -> bool {
-            if (l && r) {
-                return l->val==r->val ? cLR(l->left, r->right) && cLR(l->right, r->left) : false;
-            }
-            if (l==nullptr && r == nullptr) {
-                return true;
-            }
-            return false;
-        };
-        return root ? cLR(root->left, root->right) : true;
+        return root==nullptr ? true : isMirror(root->left, root->right);
     }
 };
