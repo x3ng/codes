@@ -1,5 +1,4 @@
-#include <functional>
-#include <vector>
+#include <bits/stdc++.h>
 
 using namespace std;
 
@@ -15,16 +14,17 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* sortedArrayToBST(vector<int>& nums) {
-        std::function<TreeNode*(int, int)> bt = [&nums, &bt](int l, int r) -> TreeNode* {
+        std::function<TreeNode*(int, int)> dfs;
+        dfs = [&dfs, &nums](int l, int r) -> TreeNode* {
             if (l > r) {
                 return nullptr;
             }
             int m = (l + r) / 2;
-            TreeNode* n = new TreeNode(nums[m]);
-            n->left = bt(l, m-1);
-            n->right = bt(m+1, r);
-            return n;
+            TreeNode* cn = new TreeNode(nums[m]);
+            cn->left = dfs(l, m-1);
+            cn->right = dfs(m+1, r);
+            return cn;
         };
-        return bt(0, nums.size()-1);
+        return dfs(0, nums.size()-1);
     }
 };
