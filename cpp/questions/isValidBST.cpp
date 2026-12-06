@@ -1,5 +1,4 @@
 #include <bits/stdc++.h>
-#include <functional>
 
 struct TreeNode {
     int val;
@@ -13,20 +12,13 @@ struct TreeNode {
 class Solution {
 public:
     bool isValidBST(TreeNode* root) {
-        long long pre = LONG_LONG_MIN;
-        std::function<bool(TreeNode*)> io = [&](TreeNode* n) -> bool {                
+        std::function<bool(TreeNode*, long long, long long)> dfs;
+        dfs = [&dfs](TreeNode* n, long long mi, long long ma) -> bool {
             if (n == nullptr) {
                 return true;
             }
-            if (!io(n->left)) {
-                return false;
-            }
-            if (n->val <= pre) {
-                return false;
-            }
-            pre = n->val;
-            return io(n->right);
+            return n->val>mi && n->val<ma && dfs(n->left, mi, n->val) && dfs(n->right, n->val, ma);
         };
-        return io(root);
+        return dfs(root, LONG_LONG_MIN, LONG_LONG_MAX);
     }
 };
