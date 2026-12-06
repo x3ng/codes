@@ -1,6 +1,4 @@
 #include <bits/stdc++.h>
-#include <vector>
-#include <deque>
 
 using namespace std;
 
@@ -16,28 +14,26 @@ struct TreeNode {
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
-        if (root == nullptr) {
-            return {};
-        }
         std::vector<std::vector<int>> ans;
-        std::deque<TreeNode*> dq;
-        dq.push_back(root);
-        while (!dq.empty()) {
-            int cl = dq.size();
-            std::vector<int> cv;
-            cv.reserve(cl);
-            while (cl--) {
-                TreeNode* cn = dq.front();
-                dq.pop_front();
-                cv.push_back(cn->val);
+        std::deque<TreeNode*> ln;
+        if (root) {
+            ln.push_back(root);
+        }
+        while (!ln.empty()) {
+            int lc = ln.size();
+            std::vector<int> cl;
+            while (lc--) {
+                TreeNode* cn = ln.front();
+                ln.pop_front();
+                cl.push_back(cn->val);
                 if (cn->left) {
-                    dq.push_back(cn->left);
+                    ln.push_back(cn->left);
                 }
                 if (cn->right) {
-                    dq.push_back(cn->right);
+                    ln.push_back(cn->right);
                 }
             }
-            ans.emplace_back(cv);
+            ans.push_back(cl);
         }
         return ans;
     }
