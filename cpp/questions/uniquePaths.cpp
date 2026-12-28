@@ -3,12 +3,12 @@
 class Solution {
 public:
     int uniquePaths(int m, int n) {
-        std::vector<int> r(n, 1);
-        while (--m) {
-            for (int i=1; i<n; ++i) {
-                r[i] += r[i-1];
+        std::vector<int> rp(n, 1);
+        for (int r=1; r<m; ++r) {
+            for (int c=1; c<n; ++c) {
+                rp[c] += rp[c-1];
             }
         }
-        return r[n-1];
+        return rp[n-1];
     }
 };
