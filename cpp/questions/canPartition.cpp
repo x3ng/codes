@@ -13,15 +13,13 @@ public:
             return false;
         }
         tn /= 2;
-        int cs = 0;
+        int maxs = 0;
         std::vector<bool> dp(tn+1, false);
         dp[0] = true;
         for (const auto& n: nums) {
-            cs += n;
-            for (int i=std::min(cs, tn); i>=n; --i) {
-                if (dp[i-n]) {
-                    dp[i] = true;
-                }
+            maxs += n;
+            for (int i=std::min(maxs, tn); i>=n; --i) {
+                dp[i] = dp[i-n] ? true : dp[i];
             }
             if (dp[tn]) {
                 return true;
