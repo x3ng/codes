@@ -7,21 +7,22 @@ public:
     int longestCommonSubsequence(string text1, string text2) {
         int s1 = text1.size();
         int s2 = text2.size();
-        std::vector<std::vector<int>> memo(s1, std::vector<int>(s2, -1));
-        std::function<int(int, int)> dfs = [&](int p1, int p2) -> int {
-            if (p1<0 || p2<0) {
-                return 0;
+        std::vector<int> dp(s1, 0);
+        for (const auto c: text2) {
+            int pv = dp[0];
+            if (dp[0]==1 || c==text1[0]) {
+                dp[0] = 1;
             }
-            int& res = memo[p1][p2];
-            if (res != -1) {
-                return res;
+            for (int i=1; i<s1; ++i) {
+                int ov = dp[i];
+                if (c == text1[i]) {
+                    dp[i] = pv + 1;
+                } else {
+                    dp[i] = std::max(dp[i-1], dp[i]);
+                }
+                pv = ov;
             }
-            if (text1[p1] == text2[p2]) {
-                return res = 1+dfs(p1-1, p2-1);
-            } else {
-                return res = std::max(dfs(p1-1, p2), dfs(p1, p2-1));
-            }
-        };
-        return dfs(s1-1, s2-1);
+        }
+        return dp.back();
     }
 };
