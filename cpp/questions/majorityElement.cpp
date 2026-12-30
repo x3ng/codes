@@ -5,16 +5,14 @@ using namespace std;
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
+        int s = 0;
         int v = 0;
-        int s;
         for (const auto n: nums) {
             if (v == 0) {
                 s = n;
-                ++v;
-            } else if (s == n) {
-                ++v;
+                v = 1;
             } else {
-                --v;
+                v += s==n ? 1 : -1;
             }
         }
         return s;
