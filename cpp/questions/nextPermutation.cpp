@@ -4,10 +4,10 @@ using namespace std;
 
 class Solution {
 private:
-    int fb(std::vector<int>& v, int l, int r, int t) {
+    int bip(std::vector<int>& ns, int n, int l, int r) {
         while (l < r) {
             int m = (l + r + 1) / 2;
-            if (v[m] > t) {
+            if (ns[m] > n) {
                 l = m;
             } else {
                 r = m - 1;
@@ -18,20 +18,18 @@ private:
 public:
     void nextPermutation(vector<int>& nums) {
         int ns = nums.size();
-        int p = ns - 1;
-        for (; p>0; --p) {
-            if (nums[p] > nums[p-1]) {
+        int pv = INT_MIN;
+        int lp = ns - 1;
+        for (; lp>=0; --lp) {
+            if (nums[lp] < pv) {
                 break;
             }
+            pv = nums[lp];
         }
-        if (p != 0) {
-            int bp = fb(nums, p, ns-1, nums[p-1]);
-            std::swap(nums[p-1], nums[bp]);
+        if (lp >= 0) {
+            int bp = bip(nums, nums[lp], lp+1, ns-1);
+            std::swap(nums[lp], nums[bp]);
         }
-        int s = p;
-        int e = ns - 1;
-        while (s < e) {
-            std::swap(nums[s++], nums[e--]);
-        }
+        reverse(nums.begin()+lp+1, nums.end());
     }
 };
