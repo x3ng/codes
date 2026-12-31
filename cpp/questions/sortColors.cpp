@@ -12,13 +12,13 @@ public:
         while (p <= r) {
             if (nums[p] == 0) {
                 std::swap(nums[p], nums[l]);
-                while (l<ns && nums[l]==0) {
+                while (l<=r && nums[l]==0) {
                     ++l;
                 }
                 p = std::max(l, p);
             } else if (nums[p] == 2) {
                 std::swap(nums[p], nums[r]);
-                while (r>=0 && nums[r]==2) {
+                while (r>=l && nums[r]==2) {
                     --r;
                 }
             }
